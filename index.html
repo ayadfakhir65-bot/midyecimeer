@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midyeci Meer menü</title>
+<meta name="claude:search" content="A QR menu for Midyeci Meer with stuffed mussels, çiğ köfte, anchovy, baked potato and drinks, with prices in Iraqi dinars. Visitors switch between Turkish, English, Arabic and Kurdish.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7fafb;--ink:#10232b;--soft:#526871;--nar:#0e4a63;--on:#fff;--line:#d8e3e7;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--ink:#e8f1f4;--soft:#a3b9c1;--nar:#17607f;--line:#26383f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--ink:#e8f1f4;--soft:#a3b9c1;--nar:#17607f;--line:#26383f;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--nar);color:var(--on);padding:calc(28px + env(safe-area-inset-top,0px)) 20px 20px}
+h1{font:700 2.1rem/1.1 Georgia,serif;margin:0 0 4px}
+header p{margin:0 0 16px}
+button{font:inherit;background:none;color:inherit;border:1px solid currentColor;border-radius:20px;padding:5px 12px;margin:0 4px 6px 0;cursor:pointer}
+button[aria-pressed="true"]{background:var(--on);color:#0e4a63}
+main,footer{max-width:560px;margin:auto;padding:0 20px}
+h2{font:700 1.35rem Georgia,serif;margin:28px 0 4px;border-bottom:2px solid var(--nar);padding-bottom:4px}
+li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{color:var(--soft);padding-top:24px;padding-bottom:32px;font-size:.9rem}
+body{font-family:"Bricolage Grotesque","Vazirmatn",system-ui,sans-serif}
+[dir=rtl] body{font-family:"Vazirmatn",system-ui,sans-serif}
+header{text-align:center;border-radius:0 0 50% 50%/0 0 28px 28px;padding-bottom:34px}
+h1{font:800 2.8rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+#cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:12px 16px 6px;justify-content:safe center}
+#cats button{white-space:nowrap;border-color:var(--line)}
+h2{font:800 1.5rem "Bricolage Grotesque","Vazirmatn",sans-serif;border:0;margin:0 0 4px}
+[dir=rtl] h2{font-family:"Vazirmatn",sans-serif}
+section{margin-top:18px;border:1px solid var(--line);border-top:4px solid var(--nar);border-radius:14px;padding:14px 16px 4px;scroll-margin-top:64px}
+li{align-items:baseline;border:0}
+li i{flex:1;border-bottom:2px dotted var(--line)}
+li b{font-size:1.1rem}
+footer{text-align:center}
+</style>
+</head>
+<body>
+<header><h1>Midyeci Meer</h1><p id="sub"></p><nav id="langs"></nav></header>
+<nav id="cats"></nav>
+<main id="menu"></main>
+<footer id="note"></footer>
+<script>
+const L=[["tr","Türkçe"],["en","English"],["ar","العربية"],["ku","کوردی"]];
+const sub=["Midye, çiğ köfte, hamsi, kumpir","Mussels, çiğ köfte, anchovies, kumpir","محار، چي كوفته، أنشوفة، كمبير","میدیە، چی کۆفتە، هەمسی، کومپیر"];
+const note=["Fiyatlar Irak dinarıdır. Afiyet olsun!","Prices are in Iraqi dinars. Enjoy your meal!","الأسعار بالدينار العراقي. بالعافية!","نرخەکان بە دیناری عێراقین. نۆشی گیانت بێت!"];
+const menu=[[["Midye dolma", "Stuffed mussels", "محار محشي", "میدیەی پڕکراوە"], [[["10 adet", "10 pieces", "10 قطعة", "10 دانە"], 8000], [["20 adet", "20 pieces", "20 قطعة", "20 دانە"], 15000], [["40 adet", "40 pieces", "40 قطعة", "40 دانە"], 28000], [["60 adet", "60 pieces", "60 قطعة", "60 دانە"], 43000]]], [["Çiğ köfte", "Çiğ köfte", "چي كوفته", "چی کۆفتە"], [[["10 adet", "10 pieces", "10 قطعة", "10 دانە"], 6000], [["20 adet", "20 pieces", "20 قطعة", "20 دانە"], 12000], [["30 adet", "30 pieces", "30 قطعة", "30 دانە"], 18000], [["40 adet", "40 pieces", "40 قطعة", "40 دانە"], 24000]]], [["Hamsi", "Anchovies", "سمك الأنشوفة", "ماسی هەمسی"], [[["Hamsi, 1 kişilik", "Anchovies, one person", "أنشوفة لشخص واحد", "هەمسی بۆ یەک کەس"], 8000], [["Hamsi sandviç", "Anchovy sandwich", "ساندويچ أنشوفة", "ساندویچی هەمسی"], null]]], [["Kumpir", "Baked potato", "بطاطا محشية", "پەتاتەی برژاو"], [[["Salatalı kumpir", "Salad kumpir", "كمبير بالسلطة", "کومپیر بە زەڵاتە"], 5000], [["Tavuklu kumpir", "Chicken kumpir", "كمبير بالدجاج", "کومپیر بە مریشک"], 6000], [["Etli kumpir", "Meat kumpir", "كمبير باللحم", "کومپیر بە گۆشت"], 7000], [["Ton balıklı kumpir", "Tuna kumpir", "كمبير بالتونة", "کومپیر بە تونە"], 7000]]], [["İçecekler", "Drinks", "المشروبات", "خواردنەوە"], [[["Coca-Cola", "Coca-Cola", "كوكا كولا", "کۆکا کۆلا"], 500], [["Fanta", "Fanta", "فانتا", "فانتا"], 500], [["Sprite", "Sprite", "سبرايت", "سپرایت"], 500], [["Su", "Water", "ماء", "ئاو"], 250]]]];
+const $=id=>document.getElementById(id);
+function show(i){
+ const d=document.documentElement;d.lang=L[i][0]==="ku"?"ckb":L[i][0];d.dir=i>1?"rtl":"ltr";
+ $("sub").textContent=sub[i];$("note").textContent=note[i];
+ const icon=["🦪","🌯","🐟","🥔","🥤"];
+ $("menu").innerHTML=menu.map(([h,items],k)=>`<section id="c${k}"><h2>${icon[k]} ${h[i]}</h2><ul>${items.map(([n,p])=>`<li><span>${n[i]}</span><i></i><b dir="ltr">${p==null?"":p.toLocaleString("en-US")}</b></li>`).join("")}</ul></section>`).join("");
+ $("cats").replaceChildren(...menu.map(([h],k)=>{const b=document.createElement("button");b.textContent=h[i];b.onclick=()=>$("c"+k).scrollIntoView({behavior:"smooth"});return b}));
+ [...$("langs").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+}
+L.forEach(([,name],i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);$("langs").append(b)});
+show(0);
+</script>
+</body>
+</html>
